@@ -2636,50 +2636,6 @@ function renderResumo(d) {
     </table>
   </div>`;
 
-  // Parecer Técnico
-  const parecerEmail = currentViewEmail || getSession()?.email;
-  const parecer = d.parecerTecnico || '';
-  const parecerDate = d.parecerData || '';
-  html += `<div style="background:#fff;border-radius:12px;border:1.5px solid var(--border);padding:20px;margin-top:24px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
-      <div>
-        <h3 style="font-size:14px;font-weight:800;color:var(--purple);display:flex;align-items:center;gap:8px">
-          📝 Parecer Final Técnico — 1:1
-        </h3>
-        <p style="font-size:11px;color:var(--muted);margin-top:2px">Avaliação qualitativa do coordenador para feedback individual</p>
-      </div>
-      ${parecerDate?`<span style="font-size:11px;color:var(--muted)">Última atualização: ${parecerDate}</span>`:''}
-    </div>
-    ${parecer
-      ? `<div id="parecerView" style="background:#f5effe;border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.7;color:#1a0536;white-space:pre-wrap;border:1px solid var(--border)">${parecer.replace(/</g,'&lt;')}</div>
-         <div style="display:flex;gap:8px;margin-top:10px">
-           <button onclick="editParecer('${parecerEmail}')"
-             style="padding:7px 16px;background:var(--purple-light);color:var(--purple);border:1.5px solid var(--border);border-radius:7px;font-size:12px;font-weight:700;cursor:pointer">
-             ✏️ Editar parecer</button>
-           <button onclick="deleteParecer('${parecerEmail}')"
-             style="padding:7px 12px;background:#fee2e2;color:#dc2626;border:1.5px solid #fca5a5;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer">
-             🗑 Excluir</button>
-         </div>`
-      : `<div id="parecerEditBox">
-           <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-             <button onclick="gerarPareceHTML('${parecerEmail}')"
-               style="padding:8px 18px;background:var(--purple);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer">
-               📄 Gerar Relatório HTML</button>
-             <button onclick="autoGerarParecer('${parecerEmail}')"
-               style="padding:8px 16px;background:var(--purple-light);color:var(--purple);border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer">
-               📝 Gerar texto</button>
-             <span style="font-size:12px;color:var(--muted);align-self:center">ou escreva manualmente</span>
-           </div>
-           <textarea id="parecerText" placeholder="Clique em 'Gerar Parecer Automático' para criar um texto baseado nos dados do analista, ou escreva diretamente aqui..."
-             style="width:100%;min-height:200px;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;line-height:1.7;resize:vertical;outline:none;font-family:inherit;color:#1a0536;background:#fafafa;box-sizing:border-box"></textarea>
-           <div style="display:flex;gap:8px;margin-top:10px">
-             <button onclick="saveParecer('${parecerEmail}')"
-               style="padding:9px 20px;background:var(--purple);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer">
-               💾 Salvar parecer</button>
-           </div>
-         </div>`}
-  </div>`;
-
   // ── Checkpoint de Meio de Ano ──
   const _ckEmail    = _resumoEmail;
   const _ck1s       = _uProfile?.checkpoint1S       || d.checkpoint1S       || '';
