@@ -66,7 +66,8 @@
       goal: opts.goal != null ? opts.goal : null,
       message: opts.message || '',
       months: idxs.map(function (i) { return mine[i]; }),
-      team: team ? idxs.map(function (i) { return team[i]; }) : null
+      team: team ? idxs.map(function (i) { return team[i]; }) : null,
+      extra: (window.__shareExtra ? window.__shareExtra.payload(key, year) : null)
     };
   }
 
@@ -211,14 +212,16 @@
   function buildHtml(payload) {
     var json = JSON.stringify(payload).replace(/</g, '\\u003c').split(String.fromCharCode(8232)).join('\\u2028').split(String.fromCharCode(8233)).join('\\u2029');
     return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<title>Performance ' + payload.year + ' · ' + payload.name.replace(/[<>&"]/g, '') + '</title><style>' + PAGE_CSS + '</style></head><body><div class="wrap">' +
+      '<title>Performance ' + payload.year + ' · ' + payload.name.replace(/[<>&"]/g, '') + '</title><style>' + PAGE_CSS + (window.__shareExtra ? window.__shareExtra.css : '') + '</style></head><body><div class="wrap">' +
       '<div id="hdr"></div><div class="card" id="msg"></div>' +
       '<div class="card"><div id="kpi"></div></div>' +
       '<div class="card"><h2>Escolha o mês</h2><div id="months"></div></div>' +
       '<div class="card"><h2>Evolução em ' + payload.year + '</h2><div id="tg"></div><div id="chartBox"><div id="chart"></div><div id="tip"></div></div></div>' +
       '<div class="card"><h2>Destaques</h2><ul id="ins"></ul></div>' +
       '<div class="card"><h2>Mês a mês</h2><div id="tbl"></div></div>' +
-      '<div id="gen"></div></div><script>window.__DATA=' + json + ';(' + pageRuntime.toString() + ')();<\/script></body></html>';
+      (payload.extra && window.__shareExtra ? window.__shareExtra.html : '') +
+      '<div id="gen"></div></div><script>window.__DATA=' + json + ';(' + pageRuntime.toString() + ')();' +
+      (payload.extra && window.__shareExtra ? '(' + window.__shareExtra.runtime.toString() + ')();' : '') + '<\/script></body></html>';
   }
 
   function download(name, html) {
